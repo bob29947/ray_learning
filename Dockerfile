@@ -14,8 +14,12 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
+#disabling gpu future warning when using ray
+ENV RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+
 #no longer baking in code into image but doing it at runtime instead
 # Copy the rest of the project files
 # COPY . .
 
-CMD ["python", "test_ray_data.py"]
+#build command
+#docker build -t ray-dev .
